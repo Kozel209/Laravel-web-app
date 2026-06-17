@@ -1,0 +1,109 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Header style */
+
+
+body{
+    background:  #042C22;
+}
+
+
+
+:root {
+   --main-text:#F8F8F4;
+}
+
+
+/* Setings for menu */
+.navbar-nav .nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; /* Трохи менший, елегантніший розмір */
+    font-weight: 500;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+/* toggle for language(UA) */
+.lang-active {
+    color: var(--np-gold-olive) !important;
+    border-bottom: 2px solid var(--np-gold-olive);
+    padding-bottom: 2px;
+    font-weight: 600;
+}
+
+/**/
+.dropdown-toggle::after {
+    vertical-align: 0.155em;
+    border-top: 0.35em solid;
+    border-right: 0.35em solid transparent;
+    border-left: 0.35em solid transparent;
+    margin-left: 0.4em;
+    opacity: 0.8;
+}
+
+
+.navbar-nav .nav-link:hover {
+    opacity: 1;
+    color: var(--np-gold-olive) !important;
+}
+.hover-opacity-100:hover { opacity: 1 !important; }
+
+/* buttons Hero section */
+.btn-gold {
+    background-color: var(--np-gold-olive);
+    color: #fff;
+    border: 2px solid var(--np-gold-olive);
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+.btn-gold:hover {
+    background-color: var(--np-olive);
+    border-color: var(--np-olive);
+    color: #fff;
+}
+
+.btn-outline-green {
+    background-color: transparent;
+    color: var(--np-dark-green);
+    border: 2px solid var(--np-dark-green);
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+.btn-outline-green:hover {
+    background-color: var(--np-dark-green);
+    color: #fff;
+}
+
+/* Slider style*/
+.hero-slider-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    /* Створює сучасний діагональний зріз у нижньому лівому куті */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 0 92%);
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(4, 44, 34, 0.15);
+}
+
+
+.hero-section {
+    background: radial-gradient(circle at 20% 50%, #0A4A33 0%, #042C22 80%);
+}
+
+
+.carousel-item img {
+    height: 550px; 
+    object-fit: cover;
+}
+
+
+.diagonal-slider-wrapper {
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    border-radius: 0; /* Прибираємо стандартні заокруглення, якщо вони є */
+    height: 100%;
+    min-height: 500px;
+}
+
+.diagonal-slider-wrapper img {
+    height: 600px; 
+    object-fit: cover;
+}
