@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+<!-- Section about-->
 <section id="about" class="py-5 bg-light">
     <div class="container py-5">
         <div class="row align-items-center">

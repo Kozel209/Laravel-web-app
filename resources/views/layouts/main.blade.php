@@ -7,6 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <!-- header and navigation section -->
     <nav class="navbar navbar-expand-lg py-3" style="background-color: var(--np-dark-green);">
         <div class="container">
             
@@ -21,21 +22,15 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 
                 <ul class="navbar-nav ms-auto gap-2 gap-xl-4 align-items-center">
-                    <li class="nav-item"><a class="nav-link text-white" href="#news">Новини</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{route('about')}}">Про нас</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{route('news')}}">Новини</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{route('home')}}#about-section">Про нас</a></li>
                     
-                    <li class="nav-item dropdown">
-                        <a class="nav-link text-white dropdown-toggle" href="#" id="directionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Напрями діяльності
-                        </a>
-                        <ul class="dropdown-menu shadow border-0 mt-2" aria-labelledby="directionsDropdown">
-                            <li><a class="dropdown-item" href="#">Цифрова трансформація</a></li>
-                            <li><a class="dropdown-item" href="#">Екологія та агротехнології</a></li>
-                        </ul>
-                    </li>
-                    
-                    <li class="nav-item"><a class="nav-link text-white" href="#opportunities">Наші можливості</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="#contacts">Наші контакти</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{route('home')}}#activity-areas-section"aria-expanded="false"> Напрями діяльності</a></li>
+                           
+                        
+                    <li class="nav-item"><a class="nav-link text-white" href="{{route('home')}}#possibilities-section">Наші можливості</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{route('home')}}#contact-section">Наші контакти</a></li>
                 </ul>
                 
                 <div class="d-flex align-items-center gap-4 ms-lg-5 mt-3 mt-lg-0">
@@ -59,10 +54,49 @@
     </nav>
     @yield('content')
     
+    <!-- Foooter with section contact -->
     <footer class="site-footer">
-        <div class="footer-container">
-            <p>&copy; {{ date('Y') }} MyLaravel. Всі права захищені.</p>
+        <section class="py-5" style="background-color: #F8F8F4;">
+    <div class="container py-4">
+        <div class="row g-5 align-items-center">
+            
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4" style="color: #042C22;">Зв'яжіться з нами</h2>
+                
+                <div class="contact-item mb-4 d-flex align-items-start">
+                    <div class="icon-circle me-3"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <h5 class="fw-bold">Адреса</h5>
+                        <p class="text-muted">10008, Україна, Житомирська область, м. Житомир, Старий бульвар, 7</p>
+                    </div>
+                </div>
+
+                <div class="contact-item mb-4 d-flex align-items-start">
+                    <div class="icon-circle me-3"><i class="bi bi-envelope"></i></div>
+                    <div>
+                        <h5 class="fw-bold">E-mail</h5>
+                        <a href="mailto:naukpark@polissiauniver.edu.ua" class="text-decoration-none" style="color: #0A4A33;">naukpark@polissiauniver.edu.ua</a>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mt-4 mb-3">Соціальні мережі</h5>
+                <div class="social-links d-flex gap-3">
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-telegram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <div class="qr-wrapper p-4 bg-white rounded-4 shadow-sm d-inline-block">
+                    <h6 class="mb-3 text-muted">Відскануйте QR для зв'язку</h6>
+                    <img src="{{ asset('img/qrcode.png') }}" alt="QR Code" style="width: 200px;">
+                </div>
+            </div>
+
         </div>
+    </div>
+</section>
     </footer>
 </body>
 </html>
