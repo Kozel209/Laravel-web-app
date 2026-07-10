@@ -11,9 +11,17 @@ class CategoryForm
     {
         return $schema
             ->components([
-                TextInput::make('title')
+                TextInput::make('title_uk')
                     ->label('Назва')
+                    ->maxLength(60)
                     ->required(),
+
+                TextInput::make('title_en')
+                    ->label('Назва(англ.)')
+                    ->maxLength(60)
+                    ->required(),
+
+               
             ]);
     }
 }

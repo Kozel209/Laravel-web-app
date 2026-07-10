@@ -1,21 +1,29 @@
 <?php
 
 use App\Http\Controllers\BasicController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
-Route::get('/', [BasicController::class, 'index']) -> name('home');
 
-Route::get('/about', [BasicController::class, 'about']) -> name('about');
+Route::prefix('{locale}')
+    ->where(['locale' => 'uk|en'])
+    ->middleware('setLocale')
+    ->group(function () {
+        Route::get('/',[HomeController::class, 'home'])->name('home');
+    
+        Route::get('/news', [NewsController::class, 'getNews'])->name('news');
+        Route::get('/news/{slug}', [NewsController::class, 'showNews'])->name('news-show');
+    });
 
-Route::get('/contact', [BasicController::class, 'contact']) -> name('contact');
+    Route::redirect('/', '/uk');
 
-Route::post('/contact', [BasicController::class, 'submit']) -> name('contact.post');
 
-Route::get('/posts', [PostController::class, 'index']) -> name('posts');
 
-Route::get('/posts{id}', [PostController::class, 'show']) -> name('posts.one');
 
 
 

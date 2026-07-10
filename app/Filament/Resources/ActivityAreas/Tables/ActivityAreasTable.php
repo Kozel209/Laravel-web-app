@@ -21,8 +21,17 @@ class ActivityAreasTable
                 TextColumn::make('title')
                     ->label('Назва')
                     ->searchable(),
+
+                TextColumn::make('title_en')
+                    ->label('Назва (англ.)')
+                    ->searchable(),
+
                 TextColumn::make('description')
                     ->label('Опис')
+                    ->searchable(),
+
+                TextColumn::make('description_en')
+                    ->label('Опис (англ.)')
                     ->searchable(),
             ])
             ->filters([

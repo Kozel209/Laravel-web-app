@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('possibilities', function (Blueprint $table) {
+        Schema::create('slides', function (Blueprint $table) {
             $table->id();
-            $table->string('img') -> require();
-            $table->string('title', 60) -> unique() -> require();
-            $table->string('description', 180) -> require();
+            $table->string('title_uk', 60);
+            $table->string('title_en', 60);
+            $table->string('image');
         });
     }
 
@@ -24,6 +24,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('possibilities');
+        Schema::table('slides', function (Blueprint $table) {
+            $table->dropColumn('title_uk');
+            $table->dropColumn('title_en');
+            $table->dropColumn('image');
+        });
     }
 };

@@ -9,6 +9,9 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
+use Filament\Tables\Columns\ToggleColumn;
+
+
 
 class NewsTable
 {
@@ -19,21 +22,35 @@ class NewsTable
                 TextColumn::make('title')
                     ->label('Назва')
                     ->searchable(),
+
+            
                 ImageColumn::make('image')
                 ->label('Іконка'),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('category.title')
-                    ->label('Категорія')
 
+
+                TextColumn::make('publishead_at')
+                ->label('Дата публікації')
+                ->date('d F Y')
+                ->sortable(),
+
+
+                ToggleColumn::make('main_news')
+                ->label('Головна новина'),
+
+
+                TextColumn::make('created_at')
+                    ->label('Створено')
+                    ->date('d F Y')
+                    ->sortable(),
+                   
+                TextColumn::make('category.title_uk')
+                    ->label('Категорія')
                     ->numeric()
                     ->sortable(),
+
+
+                 
+
             ])
             ->filters([
                 //
@@ -47,4 +64,9 @@ class NewsTable
                 ]),
             ]);
     }
+
+
+    
+
+
 }

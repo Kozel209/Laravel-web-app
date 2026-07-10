@@ -17,12 +17,23 @@ class PossibilityForm
                     ->image()
                     ->required()
                     ->acceptedFileTypes(['image/svg+xml', 'image/png'])
-                    ->maxSize(100),
-                TextInput::make('title')
-                    ->label('Назва')
-                    ->required(),
-                TextInput::make('description')
+                    ->maxSize(100)
+                    ->disk('public')
+                    ->validationMessages([
+                    'mimetypes' => 'Файл має бути у форматі SVG або PNG.',
+                    ])
+                    ->directory('possibility'),
+                    
+                   
+
+                TextInput::make('description_uk')
+                    ->maxLength(120)
                     ->label('Опис')
+                    ->required(),
+
+                TextInput::make('description_en')
+                    ->maxLength(120)
+                    ->label('Опис (англ.)')
                     ->required(),
             ]);
     }

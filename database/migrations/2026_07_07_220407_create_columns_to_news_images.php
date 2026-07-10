@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('categories', function (Blueprint $table) {
+        Schema::create('news_images', function (Blueprint $table) {
             $table->id();
-            $table->string('title', 60) -> unique() -> require();
+            $table->string('image');
+            $table->foreignId('news_id') ->constrained('news') -> onDelete('cascade');
         });
     }
 
@@ -22,6 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('categories');
+        Schema::create('news_images', function (Blueprint $table) {
+            $table->dropColumn('image');
+            $table->dropColumn('news_id');
+           
+        });
     }
 };

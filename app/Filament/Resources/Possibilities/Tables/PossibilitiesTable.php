@@ -18,11 +18,13 @@ class PossibilitiesTable
                 ImageColumn::make('image')
                 ->label('Іконка'),
 
-                TextColumn::make('title')
-                    ->label('Назва')
-                    ->searchable(),
-                TextColumn::make('description')
+        
+                TextColumn::make('description_uk')
                     ->label('Опис')
+                    ->searchable(),
+
+                TextColumn::make('description_en')
+                    ->label('Опис (англ.)')
                     ->searchable(),
             ])
             ->filters([

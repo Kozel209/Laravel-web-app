@@ -14,8 +14,12 @@ class CategoriesTable
     {
         return $table
             ->columns([
-                TextColumn::make('title')
+                TextColumn::make('title_uk')
                     ->label('Назва')
+                    ->searchable(),
+
+                TextColumn::make('title_en')
+                    ->label('Назва(англ.)')
                     ->searchable(),
             ])
             ->filters([

@@ -3,14 +3,94 @@
 /* Header style */
 
 
+html {
+  scroll-behavior: smooth;
+}
+
+
 body{
-    background:  #042C22;
+    background: linear-gradient(180deg, #01150f 0%, #042C22 100%);
+    background-attachment: fixed; 
+    
 }
 
 
 
 :root {
    --main-text:#F8F8F4;
+}
+
+.navbar-brand{
+    mix-blend-mode: screen;
+}
+.navbar-brand img {
+    height: 150px;
+    width: auto; 
+}
+
+/* 2. Екрани до 1199px (невеликі ноутбуки/планшети горизонтально) */
+@media (max-width: 1199px) {
+    .navbar-brand img {
+        height: 110px; /* Я змінив тут значення на 110px, щоб зменшення було логічним */
+    }
+}
+
+/* 3. Екрани до 992px (планшети вертикально) */
+@media (max-width: 992px) {
+    .navbar-brand img {
+        height: 90px; /* А тут 90px. У вашому коді було навпаки: на меншому екрані лого ставало більшим */
+    }
+}
+
+/* 4. Екрани до 576px (мобільні телефони) */
+@media (max-width: 576px) {
+    .navbar-brand img {
+        height: 80px;
+    }
+}
+
+    .navbar-nav {
+        gap: 1rem !important;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 0.95rem;
+
+    }
+
+    
+    .navbar-collapse {
+        text-align: center;
+    }
+
+
+
+@media (max-width: 767px) {
+
+    .navbar-brand img {
+        height: 70px;
+    }
+
+    .navbar-collapse {
+        background: var(--np-dark-green);
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .navbar-nav {
+        gap: 0.5rem !important;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 1rem;
+        padding: 12px 0;
+    }
+
+    .lang-switch,
+    .navbar-collapse .d-flex {
+        justify-content: center;
+        margin-left: 0 !important;
+    }
 }
 
 
@@ -23,13 +103,20 @@ body{
     transition: all 0.3s ease;
 }
 
+
+
 /* toggle for language(UA) */
-.lang-active {
-    color: var(--np-gold-olive) !important;
-    border-bottom: 2px solid var(--np-gold-olive);
-    padding-bottom: 2px;
-    font-weight: 600;
+
+.lang-active  {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.9;
+    color: #C7A84A;
+    transition: all 0.3s ease;
+    
 }
+
 
 /**/
 .dropdown-toggle::after {
@@ -73,37 +160,753 @@ body{
     background-color: var(--np-dark-green);
     color: #fff;
 }
+/* Slider styles */
 
-/* Slider style*/
-.hero-slider-wrapper {
-    border-radius: 12px;
+.diagonal-slider-wrapper {
+    position: relative;
     overflow: hidden;
-    /* Створює сучасний діагональний зріз у нижньому лівому куті */
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 0 92%);
-    border: 4px solid #fff;
-    box-shadow: 0 10px 30px rgba(4, 44, 34, 0.15);
+    border-radius: 1.5rem;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5), 
+        inset 0 0 50px rgba(0, 0, 0, 0.2);
+    width: 100%;
 }
 
 
-.hero-section {
-    background: radial-gradient(circle at 20% 50%, #0A4A33 0%, #042C22 80%);
-}
-
-
+/* =========================================
+   1. Плавне наближення фото (Ken Burns)
+   ========================================= */
 .carousel-item img {
-    height: 550px; 
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    /* Початковий стан: трохи збільшене фото */
+    transform: scale(1);
+    transition: transform 8s ease-in-out;
+}
+
+/* Коли слайд стає активним, фото починає повільно збільшуватися */
+.carousel-item.active img {
+    transform: scale(1.07);
+}
+
+
+/* =========================================
+   2. Текстовий блок у стилі Glassmorphism
+   ========================================= */
+.carousel-caption {
+    /* Позиціонуємо блок тексту ліворуч, а не по центру */
+    bottom: 40px;
+    left: 5%;
+    right: auto;
+    max-width: 500px;
+    
+    /* Темно-зелений колір з прозорістю 70% */
+    background: rgba(4, 44, 34, 0.7) !important;
+    
+    /* Ефект розмиття заднього фону (матове скло) */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Легка світла рамка для об'єму та тінь */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    padding: 2rem !important;
+    text-align: left;
+}
+
+
+/* =========================================
+   3. Стильні крапки-індикатори внизу
+   ========================================= */
+.carousel-indicators {
+    bottom: 10px;
+    gap: 8px; /* Відстань між крапками */
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    opacity: 0.5;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* Активна крапка стає золотою і трохи більшою */
+.carousel-indicators .active {
+    background-color: #FFD700; /* Золотий колір */
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+/* =========================================
+   4. Кнопки перегортання (стрілки)
+   ========================================= */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 8%; /* Робимо зону кліку акуратнішою */
+    opacity: 0; /* Ховаємо стрілки за замовчуванням */
+    transition: opacity 0.3s ease;
+}
+
+/* Показуємо стрілки тільки при наведенні миші на слайдер */
+.diagonal-slider-wrapper:hover .carousel-control-prev,
+.diagonal-slider-wrapper:hover .carousel-control-next {
+    opacity: 0.8;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    opacity: 1;
 }
 
 
 .diagonal-slider-wrapper {
-    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
-    border-radius: 0; /* Прибираємо стандартні заокруглення, якщо вони є */
-    height: 100%;
-    min-height: 500px;
+    /* Формула: polygon(Верх-Ліво, Верх-Право, Низ-Право, Низ-Ліво) */
+    /* В цьому прикладі лівий край скошений, а правий рівний. 
+       Змінюй відсотки, щоб налаштувати кут нахилу */
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+    
+    /* Додаємо тінь, якщо потрібно (clip-path обрізає стандартні тіні (box-shadow), 
+       тому використовуємо filter) */
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.3));
+    overflow: hidden;
 }
 
-.diagonal-slider-wrapper img {
-    height: 600px; 
-    object-fit: cover;
+/* Обов'язково фіксуємо висоту картинок, щоб слайдер не "стрибав" */
+.diagonal-slider-wrapper .carousel-item img {
+    height: 500px; /* Встанови потрібну висоту */
+    object-fit: cover; /* Зображення буде пропорційно заповнювати блок */
 }
+
+
+
+/* 2. Налаштування висоти (Адаптивність) */
+.carousel-item {
+    height: 500px; /* Висота для ПК */
+  
+}
+
+
+
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 250px; /* Висота для мобільних */
+    }
+}
+
+/* 3. Зображення */
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Головне: картинка не спотворюється */
+    opacity: 0.8;
+}
+
+/* 4. Градієнт для читабельності тексту */
+.carousel-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+/* 5. Текст (Caption) */
+.carousel-caption {
+    bottom: 10px;
+    left: 20px;
+    right: 20px;
+    padding: 1rem !important;
+    text-align: left;
+}
+
+/* 6. Іконки стрілок */
+.carousel-control-prev-icon, 
+.carousel-control-next-icon {
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    padding: 1.5rem;
+    backdrop-filter: blur(5px);
+
+/* _____________________________________________________________ */
+
+
+.custom-cards-grid .direction-card {
+    transition: all 0.3s ease-in-out;
+    border-bottom: 4px solid transparent !important;
+    cursor: pointer;
+}
+
+
+.custom-cards-grid .direction-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 2rem rgba(4, 44, 34, 0.08) !important;
+    border-bottom: 4px solid #C7A84A !important; /* Золотисто-оливковий акцент */
+}
+
+.custom-cards-grid .direction-card .icon-wrapper {
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-cards-grid .direction-card:hover .icon-wrapper {
+    background-color: #0A4A33 !important; /* Корпоративний зелений */
+    color: #FFFFFF !important;
+}
+
+}
+
+.carousel-caption .bg-black {
+    backdrop-filter: blur(10px); /* Ефект матового скла */
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem !important;
+}
+
+.carousel-item img {
+    transition: transform 0.8s ease; /* Плавність */
+}
+
+.carousel-item:hover img {
+    transform: scale(1.05); /* Легке наближення картинки */
+}
+
+.diagonal-slider-wrapper {
+   position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    margin-bottom: -20px;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.2rem;
+    overflow: hidden;
+}
+
+.carousel-inner {
+    border-radius: 1.2rem; /* Трохи менше заокруглення всередині для гармонії */
+    overflow: hidden;
+}
+
+
+.slide-img {
+    height: 450px;       /* Висота на десктопі */
+    object-fit: cover;   /* Головна магія: ніяких спотворень! */
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    .slide-img {
+        height: 250px;   /* Висота на мобілці */
+    }
+}
+
+.carousel-item {
+    height: 500px; /* Висота для ПК */
+    background: transparent; /* Робимо фон прозорим */
+}
+
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* Фото людей будуть заповнювати все */
+    object-position: center;
+    transition: transform 0.8s ease;
+    
+}
+
+/* Якщо це іконка (React), ми можемо додати клас .icon-slide і перевизначити fit */
+.icon-slide {
+    object-fit: contain !important;
+    padding: 40px;
+}
+
+/* Ефекти */
+.carousel-item:hover .slide-img {
+    transform: scale(1.05);
+}
+
+.carousel-caption .bg-black {
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem !important;
+}    /* Додаємо відступ, щоб логотип не прилипав до країв */
+
+
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 300px;
+        height: 300px;
+    }
+}
+
+
+
+
+
+/* Possibility section */
+
+/* Темно-зелений градієнтний фон */
+.possibilities-section {
+    background: linear-gradient(135deg, var(--np-dark-green, #042C22) 0%, var(--np-corp-green, #0A4A33) 100%);
+    min-height: 80vh;
+}
+
+
+.icon-wrapper{
+    padding: 10px;
+}
+
+
+.icon-wrapper img{
+    padding: 10px;
+  
+    
+}
+
+
+
+.decorative-line-gold {
+    width: 80px;
+    height: 4px;
+    background-color: var(--np-gold-olive, #C7A84A);
+}
+
+/* Glassmorphism дизайн карток */
+.possibility-card {
+    background: rgba(255, 255, 255, 0.03); /* Дуже легка прозорість */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Тонка світла рамка */
+    backdrop-filter: blur(10px); /* Ефект розмиття фону */
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    border-radius: 1.25rem;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Іконки в золотисто-оливковому кольорі */
+.possibility-icon-wrapper {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    /* Напівпрозорий золотисто-оливковий фон для кружечка */
+    background: rgba(199, 168, 74, 0.15); 
+    color: var(--np-gold-olive, #C7A84A);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+
+.possibility-img {
+    width: 40px;  /* Робимо іконку трохи меншою за кружечок (75px), щоб було видно фон */
+    height: 40px; /* Фіксуємо висоту */
+    object-fit: contain; /* МАГІЯ: іконка ніколи не сплюснеться, збереже пропорції */
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+
+}
+.possibility-title {
+    color: var(--np-cream-white, #F3EBDD);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0;
+    overflow-wrap: break-word;
+}
+
+/* Анімації при наведенні */
+.possibility-card:hover {
+    background: rgba(255, 255, 255, 0.08); /* Картка стає трохи світлішою */
+    transform: translateY(-8px);
+    border-color: rgba(199, 168, 74, 0.3); /* Рамка отримує золотистий відтінок */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.possibility-card:hover .possibility-icon-wrapper {
+    background: var(--np-gold-olive, #816f3a); /* Фон заповнюється повністю */
+    color: var(--np-dark-green, #042C22); /* Іконка стає темною для контрасту */
+    transform: scale(1.1) rotate(-5deg); /* Легке збільшення та нахил */
+}
+
+
+
+.activity-card:hover{
+    background: rgba(255, 255, 255, 0.08); /* Картка стає трохи світлішою */
+    transform: translateY(-8px);
+    border-color: rgba(199, 168, 74, 0.3); /* Рамка отримує золотистий відтінок */
+    transition: transform 0.3s ease; 
+
+}
+
+
+/* Section last News  */
+
+
+.latest-news-section{
+    background-color: #F8F8F4 ;
+}
+
+
+/* Заголовок секції */
+.section-title {
+    color: #042C22; /* Темно-зелений */
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+/* Посилання "Усі новини" */
+.all-news-link {
+    color: #0A3A2A;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+.all-news-link:hover {
+    color: #C7A84A; 
+}
+
+
+
+/* Картка новини */
+.news-card {
+    border-radius: 16px !important;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.news-card:hover {
+    transform: translateY(-5px); /* Картка ніби піднімається */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* Контейнер для фото (щоб обрізати картинку ідеально) */
+.news-image-wrapper {
+    position: relative;
+    height: 220px; /* Фіксована висота для фото, щоб сітка не ламалася */
+    overflow: hidden;
+    background-color: #f8f9fa;
+}
+
+.news-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заповнює простір без деформації */
+    transition: transform 0.5s ease;
+}
+.news-card:hover .news-img {
+    transform: scale(1.05); /* Ефект легкого збільшення фото */
+}
+
+.news-item:hover{
+    transform: scale(1.05); 
+    transition: transform 0.6s ease;
+
+}
+
+/* Заглушка для фото */
+.news-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e9ecef;
+}
+
+/* Дата */
+.news-date {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Назва новини всередині картки */
+.news-title a {
+    color: #042C22;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    display: -webkit-box;
+    /* Обмежує назву двома рядками, якщо вона задовга */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.2s ease;
+}
+
+.news-title a:hover {
+    color: #C7A84A;
+}
+
+/* Короткий текст */
+.news-excerpt {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Кнопка "Читати далі" */
+.btn-read-more {
+    color: #0A3A2A;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+    transition: all 0.2s ease;
+}
+.btn-read-more:hover {
+    color: #C7A84A;
+    border-bottom-color: #C7A84A;
+}
+
+
+/* =========================================
+   СТОРІНКА: НОВИНИ
+   ========================================= */
+
+#news-page {
+    background-color: var(--np-light-bg, #F8F8F4);
+    min-height: 60vh;
+}
+
+/* Налаштування картки */
+.news-card {
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(4, 44, 34, 0.08) !important;
+}
+
+/* Блок з картинкою (фіксуємо висоту, щоб всі були рівні) */
+.news-image-wrapper {
+    height: 220px;
+    background-color: var(--np-dark-green, #042C22);
+}
+
+.news-img {
+    transition: transform 0.5s ease;
+}
+
+/* Ефект зуму при наведенні на картку */
+.news-card:hover .news-img {
+    transform: scale(1.08);
+}
+
+/* Плашка з датою */
+.news-date-badge {
+    bottom: -15px; /* Зсуваємо трохи вниз, щоб "перетинала" межу картинки */
+    right: 20px;
+    background-color: var(--np-gold-olive, #C7A84A);
+    color: var(--np-dark-green, #042C22);
+    padding: 0.5rem 1rem;
+    z-index: 2;
+}
+
+
+
+
+       
+   
+.premium-filter-box {
+        background-color: #F3EBDD; /* Світло-бежевий */
+        border: 1px solid rgba(199, 168, 74, 0.3); /* Золотисто-оливковий акцент */
+    }
+.form-control:focus, .form-select:focus {
+        border-color: #C7A84A;
+        box-shadow: 0 0 0 0.25rem rgba(199, 168, 74, 0.25);
+    }
+
+    
+.premium-news-card {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        border: 1px solid rgba(143, 179, 90, 0.15); /* Легкий оливковий контур */
+        transition: all 0.3s ease-in-out;
+        overflow: hidden;
+    }
+.premium-news-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(4, 44, 34, 0.08); /* Тінь кольору #042C22 */
+        border-color: rgba(199, 168, 74, 0.5); /* Золотисто-оливковий при наведенні */
+    }
+.news-image-wrapper {
+        height: 220px;
+        overflow: hidden;
+        position: relative;
+    }
+    .news-image-wrapper img {
+        transition: transform 0.5s ease;
+    }
+.premium-news-card:hover .news-image-wrapper img {
+        transform: scale(1.05);
+    }
+
+    /* Плашка з датою */
+.news-date-badge {
+        background-color: #F3EBDD;
+        color: #0A4A33;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.4rem 1.2rem;
+        border-radius: 2rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+.news-title-link {
+        color: #042C22;
+        transition: color 0.2s ease;
+    }
+.news-title-link:hover {
+        color: #C7A84A;
+    }
+
+  
+.custom-pagination {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+.custom-pagination .page-item .page-link {
+        border: none;
+        background-color: #F3EBDD; /* Світло-бежевий фон */
+        color: #042C22;            /* Темно-зелений текст */
+        border-radius: 50% !important; /* Круглі кнопки */
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+.custom-pagination .page-item.active .page-link,
+.custom-pagination .page-item .page-link:hover {
+        background-color: #0A4A33; /* Корпоративний зелений */
+        color: #C7A84A;            /* Золотисто-оливковий текст */
+        box-shadow: 0 5px 15px rgba(10, 74, 51, 0.3);
+        transform: translateY(-2px);
+    }
+    
+    .custom-pagination .page-item.disabled .page-link {
+        background-color: #f8f9fa;
+        color: #adb5bd;
+        box-shadow: none;
+        transform: none;
+    }
+
+
+
+
+
+/* Кнопка-посилання */
+.read-more-link {
+    color: var(--np-corp-green, #0A4A33);
+    transition: all 0.2s ease;
+}
+
+.read-more-link:hover {
+    color: var(--np-gold-olive, #C7A84A);
+}
+
+.read-more-link svg {
+    transition: transform 0.2s ease;
+}
+
+.read-more-link:hover svg {
+    transform: translateX(5px); /* Стрілочка від'їжджає вправо при наведенні */
+}
+
+
+/* --- Специфічні стилі для сторінки детального перегляду --- */
+.news-show-wrapper {
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.news-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #374151;
+}
+
+.news-content p {
+    margin-bottom: 1.5rem;
+}
+
+.news-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    margin: 1rem 0;
+}
+
+
+
+/* Іконки в кружечках */
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(199, 168, 74, 0.1);
+    color: #C7A84A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+/* Соціальні іконки */
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background-color: #042C22;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #C7A84A;
+    color: #042C22;
+}
+
+/* QR Wrapper */
+.qr-wrapper {
+    border: 2px dashed #C7A84A;
+}
+
+
+.site-footer{
+    background: linear-gradient(135deg, var(--np-dark-green, #042C22) 0%, var(--np-corp-green, #0A4A33) 100%);
+
+}
+
+.soc-media svg:hover{
+     transform: scale(1.2);
+     transition: transform 0.3s ease;
+}
+    
+
+
+

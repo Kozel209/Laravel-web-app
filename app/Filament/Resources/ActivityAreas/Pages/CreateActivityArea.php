@@ -11,16 +11,11 @@ class CreateActivityArea extends CreateRecord
 {
     protected static string $resource = ActivityAreaResource::class;
 
-    protected function beforeCreate():void{
-    if (ActivityArea::count() >= 10){
-            Notification::make()
-            ->danger()
-            ->title('Ліміт вичерпано')
-            ->body('Ви не можете додати більше 10 записів. Будь ласка, видаліть старі записи')
-            ->send();
+    public function mount():void{
+        abort_if(ActivityArea::count() >= 10, 403, 'Досягнуто максимальний ліміт(10)');
+    
+    parent::mount();
 
-            $this->halt();
-        }
-    }
 }
 
+}
